@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daniel Ajayi — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0D0D0D;
+      --dark-2: #161616;
+      --dark-3: #1F1F1F;
+      --light: #F5F0E8;
+      --muted: #888;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: var(--light);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.15s both;
+    }
+    .hero h1 span { color: var(--gold); display: block; }
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.45s both; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+    .scroll-line { width: 40px; height: 1px; background: var(--gold); }
+    .about {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 0.98rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .skill-item {
+      background: var(--dark-3);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .skill-item:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+    .skill-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .skill-name { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .skill-desc { font-size: 0.75rem; color: var(--muted); }
+    .portfolio { padding: 7rem 4rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+    .portfolio h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+    .portfolio-filter { display: flex; gap: 0.8rem; }
+    .filter-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      padding: 0.4rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+    .project-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-card.large { grid-column: span 7; }
+    .project-card.medium { grid-column: span 5; }
+    .project-card.third { grid-column: span 4; }
+    .img-placeholder {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-3);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 2rem;
+      gap: 0.8rem;
+    }
+    .img-placeholder.portrait { aspect-ratio: 3/4; }
+    .img-placeholder.square { aspect-ratio: 1/1; }
+    .placeholder-icon { font-size: 2rem; opacity: 0.4; }
+    .placeholder-filename { font-size: 0.7rem; color: var(--gold); opacity: 0.7; }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,13,13,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .overlay-text { text-align: center; padding: 2rem; }
+    .overlay-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .overlay-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+    .project-info { padding: 1.4rem 1.6rem 1.6rem; }
+    .project-tag { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .project-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .contact {
+      padding: 7rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 60%);
+    }
+    .contact-content { position: relative; z-index: 1; }
+    .contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
+    .contact h2 span { color: var(--gold); }
+    .contact p { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+    .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
+    .contact-link { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+    .contact-link:hover { color: var(--gold); }
+    .contact-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.1); }
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: rgba(136,136,136,0.5);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+      .portfolio { padding: 4rem 1.5rem; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .project-card.large, .project-card.medium, .project-card.third { grid-column: span 1; }
+      .contact { padding: 4rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      .hero-scroll { left: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="nav-logo">D. Ajayi</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Creative &amp; Digital Portfolio</div>
+      <h1>Daniel<span>Ajayi.</span></h1>
+      <p class="hero-desc">Geophysics undergraduate, content creator, and digital marketer based in Lagos, Nigeria. I build brands, craft content, and solve problems — analytically and creatively.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span class="scroll-line"></span>Scroll to explore</div>
+  </section>
+  <section class="about" id="about">
+    <div class="reveal">
+      <p class="section-label">About Me</p>
+      <h2>Where Science Meets Creativity</h2>
+      <p>I'm a 200-level Geophysics student at the University of Lagos with a track record of leading teams, creating high-impact content, and executing digital campaigns that get results.</p>
+      <p>From serving as a Lagos Youth Ambassador to coaching my department's football team and running digital marketing campaigns — I bring both analytical rigour and creative instinct to everything I do.</p>
+      <br/>
+      <a href="mailto:dannytems@gmail.com" class="btn-primary">dannytems@gmail.com</a>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-item"><div class="skill-icon">🎨</div><div class="skill-name">Graphic Design</div><div class="skill-desc">Canva · Brand Identity · Social Assets</div></div>
+      <div class="skill-item"><div class="skill-icon">📱</div><div class="skill-name">Digital Marketing</div><div class="skill-desc">Social Media · Content Strategy · Campaigns</div></div>
+      <div class="skill-item"><div class="skill-icon">💻</div><div class="skill-name">Front-End Dev</div><div class="skill-desc">HTML · CSS · JavaScript · VS Code</div></div>
+      <div class="skill-item"><div class="skill-icon">📊</div><div class="skill-name">Data Analysis</div><div class="skill-desc">Geomathematics · Quantitative Research</div></div>
+    </div>
+  </section>
+  <section class="portfolio" id="work">
+    <div class="portfolio-header reveal">
+      <div>
+        <p class="section-label">Selected Work</p>
+        <h2>Projects &amp; Case Studies</h2>
+      </div>
+      <div class="portfolio-filter">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Branding</button>
+        <button class="filter-btn">Social Media</button>
+        <button class="filter-btn">Sports</button>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="project-card large reveal">
+        <div class="img-placeholder portrait"><div class="placeholder-icon">⚽</div><div>Replace with IMG_7144.png</div><div class="placeholder-filename">IMG_7144.png</div></div>
+        <div class="project-overlay"><div class="overlay-text"><div class="overlay-tag">Sports Content</div><div class="overlay-title">Footy Mastery</div></div></div>
+        <div class="project-info">
+          <div class="project-tag">Sports · Content Creation · Social Media</div>
+          <div class="project-title">Footy Mastery — Reel Campaign</div>
+          <div class="project-desc">Designed a reel campaign concept for a football content brand — built to stop the scroll and convert viewers into followers. Created entirely in Canva as part of a content strategy exercise.</div>
+        </div>
+      </div>
+      <div class="project-card medium reveal">
+        <div class="img-placeholder square"><div class="placeholder-icon">👟</div><div>Replace with IMG_7142.png</div><div class="placeholder-filename">IMG_7142.png</div></div>
+        <div class="project-overlay"><div class="overlay-text"><div class="overlay-tag">Brand Identity</div><div class="overlay-title">ACU Footwears</div></div></div>
+        <div class="project-info">
+          <div class="project-tag">Branding · Logo Design</div>
+          <div class="project-title">ACU Footwears — Premium Monogram</div>
+          <div class="project-desc">Developed a premium logo concept for a footwear startup. The black and gold palette with botanical detail was chosen to position the brand in the luxury segment.</div>
+        </div>
+      </div>
+      <div class="project-card medium reveal">
+        <div class="img-placeholder portrait"><div class="placeholder-icon">👗</div><div>Replace with IMG_7143.png</div><div class="placeholder-filename">IMG_7143.png</div></div>
+        <div class="project-overlay"><div class="overlay-text"><div class="overlay-tag">Social Media Ad</div><div class="overlay-title">Ankaravibes</div></div></div>
+        <div class="project-info">
+          <div class="project-tag">Social Media · Fashion · Digital Marketing</div>
+          <div class="project-title">Ankaravibes — Social Ad</div>
+          <div class="project-desc">Designed an Instagram ad for a fashion brand celebrating Ankara culture. The bold red and cream palette was chosen to maximise thumb-stopping power in a busy feed.</div>
+        </div>
+      </div>
+      <div class="project-card third reveal">
+        <div class="img-placeholder square"><div class="placeholder-icon">🔵</div><div>Replace with IMG_7141.png</div><div class="placeholder-filename">IMG_7141.png</div></div>
+        <div class="project-overlay"><div class="overlay-text"><div class="overlay-tag">Brand Identity</div><div class="overlay-title">ACU — Variant B</div></div></div>
+        <div class="project-info">
+          <div class="project-tag">Branding · Logo Design</div>
+          <div class="project-title">ACU Footwears — Circle Badge</div>
+          <div class="project-desc">Second logo iteration exploring a structured circular badge format — adding formality and depth to the brand identity system.</div>
+        </div>
+      </div>
+      <div class="project-card third reveal">
+        <div class="img-placeholder square"><div class="placeholder-icon">⚪</div><div>Replace with IMG_7140.png</div><div class="placeholder-filename">IMG_7140.png</div></div>
+        <div class="project-overlay"><div class="overlay-text"><div class="overlay-tag">Brand Identity</div><div class="overlay-title">ACU — Variant A</div></div></div>
+        <div class="project-info">
+          <div class="project-tag">Branding · Logo Design</div>
+          <div class="project-title">ACU Footwears — Minimal Type</div>
+          <div class="project-desc">First logo concept exploring clean typographic treatment. Arched lettering with a serif wordmark creates a timeless, approachable feel for the brand.</div>
+        </div>
+      </div>
+      <div class="project-card third reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:280px;border-style:dashed;border-color:rgba(201,168,76,0.2);">
+        <div style="text-align:center;padding:2rem;color:var(--muted);"><div style="font-size:2rem;margin-bottom:0.8rem;opacity:0.3;">+</div><div style="font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;">More Coming Soon</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-content reveal">
+      <p class="section-label">Let's Work Together</p>
+      <h2>Got a project <span>in mind?</span></h2>
+      <p>I'm open to remote freelance work, internships, and collaborative projects in digital marketing, content creation, and front-end development.</p>
+      <a href="mailto:dannytems@gmail.com" class="btn-primary">Send Me an Email</a>
+      <div class="contact-links">
+        <a href="mailto:dannytems@gmail.com" class="contact-link">✉ dannytems@gmail.com</a>
+        <div class="contact-divider"></div>
+        <a href="tel:+2348061739167" class="contact-link">📞 +234 806 173 9167</a>
+        <div class="contact-divider"></div>
+        <a href="https://linkedin.com/in/daniel-ajayi-ehghongon" target="_blank" class="contact-link">in LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>© 2025 Daniel Ajayi </span>
+    <span>Lagos, Nigeria · Available for Remote Work</span>
+  </footer>
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
